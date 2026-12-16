@@ -149,7 +149,7 @@ footer p{margin:6px 0}
 </head>
 <body>
 <div id="app"></div>
-<script src="data.enc.js?v=079f32e031"></script>
+<script src="data.enc.js?v=b00ecbc470"></script>
 <script>
 (() => {
 const PWKEY = 'jikanwari-staff.pw', MEKEY = 'jikanwari-staff.me';
@@ -387,7 +387,7 @@ function periodPicker(info){
 
 function usedRooms(info, p){
   const used = new Set();
-  if(info.special){ Object.values(info.special.t).forEach(t => (t.r[p-1]||[]).forEach(r => used.add(r))); }
+  if(info.special){ Object.values(info.special.t).forEach(t => (t.r[p-1]||[]).forEach(r => used.add(r))); ((info.special.u||{})[p]||[]).forEach(r => used.add(r)); }
   else (baseOn(info.ds).used[String((info.wd-1)*7 + (p-1))] || []).forEach(r => used.add(r));
   return used;
 }
